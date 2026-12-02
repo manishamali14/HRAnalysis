@@ -2,7 +2,7 @@
 
 This project is part of my Jobaaj Data Analytics course (case study DACS12). I used Excel to study why employees are leaving Adecco India and what the HR team can do about it.
 
-![Dashboard](images/adecco_hr_dashboard.png)
+![Dashboard](adecco_hr_dashboard.png)
 
 ## About the project
 
