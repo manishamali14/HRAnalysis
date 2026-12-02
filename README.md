@@ -12,13 +12,7 @@ My job as the analyst was to go through the HR data, find out which groups of em
 
 ## Requirements
 
-The case study asked for the following:
-
-1. Clean the HR data and check it for missing values, duplicates and anything unusual.
-2. Calculate the main HR metrics: attrition rate, job satisfaction score, engagement score, average performance rating and average tenure.
-3. Answer 10 basic and 10 medium level questions using specific Excel methods given in the hints, such as COUNTIF, AVERAGE, PivotTables with calculated fields, scatter plots with trendlines, CORREL and a t test.
-4. Build a dashboard that shows the results clearly.
-5. Share findings and recommendations that senior management and HR can act on.
+The case study asked me to clean the data first and check it for missing values, duplicates and anything unusual. After that I had to calculate the main HR metrics (attrition rate, job satisfaction, engagement, performance rating and tenure) and answer 10 basic and 10 medium level questions. Each question came with a hint about which Excel method to use, like COUNTIF, PivotTables with calculated fields, scatter plots with trendlines, CORREL or a t test. The last part was to build a dashboard and give recommendations that HR and senior management could actually act on.
 
 ## Dataset
 
@@ -26,14 +20,9 @@ I used the [HR Analytics Case Study dataset from Kaggle](https://www.kaggle.com/
 
 ## Tools and technologies
 
-Everything in this project was done in Microsoft Excel.
+I did everything in Microsoft Excel. I used Power Query to bring the CSV file into the workbook and set the right data type for each column, and then turned the clean data into an Excel Table so all my formulas could use structured references.
 
-1. **Power Query** to load the raw CSV into the workbook and set the correct data type for each column.
-2. **Excel Tables** so formulas use structured references and update on their own.
-3. **Formulas:** COUNTIF, COUNTIFS, AVERAGEIF, AVERAGEIFS, FILTER, CORREL, RSQ, T.TEST, NORM.S.DIST, INDEX and MATCH, VLOOKUP, QUARTILE and GETPIVOTDATA.
-4. **PivotTables** with a calculated field for attrition rate.
-5. **Charts:** column and bar charts, a line chart, and scatter plots with trendlines.
-6. **Custom number formats** for the dashboard cards, like "7.0 yrs".
+The main formulas I used were COUNTIF, COUNTIFS, AVERAGEIF, AVERAGEIFS, FILTER, CORREL, RSQ, T.TEST, NORM.S.DIST, INDEX and MATCH, VLOOKUP, QUARTILE and GETPIVOTDATA. For grouping I used PivotTables with a calculated field for attrition rate. The charts are a mix of column, bar and line charts, plus scatter plots with trendlines for the relationship questions.
 
 ## Process
 
@@ -52,42 +41,32 @@ Everything in this project was done in Microsoft Excel.
 ## Insights
 
 1. The overall attrition rate is **16.1%**, which means 237 out of 1,470 employees have left. That is about 1 in every 6 people.
-2. **Sales** has the highest attrition of all departments at 20.6%. Inside Sales, junior employees at Job Level 1 are leaving at **42.1%**, which is about 2.6 times the company average. This matches what management was worried about.
-3. Employees who work **overtime** leave at 30.5%, compared to only 10.4% for those who don't. That is almost three times higher.
-4. **Single** employees leave at 25.5%, around double the rate of married or divorced employees.
-5. People with **no stock options** leave at 24.4%, while people with any stock options leave at only 9.9%.
-6. Employees who left were earning about **30% less** per month than those who stayed.
-7. The **first two years** are the riskiest time. Almost 30% of people with 2 years or less at the company have left.
-8. Using CORREL, the three factors most connected to attrition are overtime, total working years and job level. All the correlations are weak though, so they show a link and not a direct cause.
-9. Men leave slightly more than women (17.0% compared to 14.8%), but the t test shows this difference is not significant.
-10. Job satisfaction and performance ratings are almost the same in every group, so on their own they don't explain who leaves.
+2. Sales has the highest attrition of all departments at 20.6%. Inside Sales, junior employees at Job Level 1 are leaving at **42.1%**, about 2.6 times the company average. This matches exactly what management was worried about.
+3. Employees who work overtime leave at 30.5%, compared to only 10.4% for those who don't. That is almost three times higher.
+4. Single employees (25.5%) and people with no stock options (24.4%) leave a lot more than everyone else.
+5. Employees who left were earning about 30% less per month than those who stayed, and the first two years at the company are the riskiest time, with almost 30% of those people leaving.
+6. Using CORREL, the three factors most connected to attrition are overtime, total working years and job level. All the correlations are weak though, so they show a link and not a direct cause.
+7. Job satisfaction and performance ratings are almost the same in every group, so on their own they don't explain who leaves.
+
+I also checked gender. Men leave slightly more than women (17.0% compared to 14.8%), but the t test showed the difference is not significant.
 
 ## Recommendations
 
-**For Adecco India**
+For Adecco India, I would start with junior Sales staff, because that is where most of the problem is. Giving new Sales employees a mentor and a clear path to promotion could make a big difference. Overtime should come down too, starting with the Sales team, since it is the strongest single factor linked to people leaving.
 
-1. Focus on junior Sales staff first. Giving new Sales employees a mentor and a clear path to promotion could make a big difference, since this is the group with the highest attrition.
-2. Reduce regular overtime, starting with the Sales team, because overtime is the strongest single factor linked to people leaving.
-3. Offer stock options to junior employees as well. Right now people without stock options are much more likely to leave.
-4. Review the pay at Job Level 1, since the people who left were earning noticeably less.
-5. Improve onboarding and have regular check ins with new joiners during their first two years.
+The company should also look at pay and stock options for junior employees together. People at Job Level 1 who left were earning noticeably less, and people without stock options are much more likely to leave. Finally, better onboarding and regular check ins during the first two years would help, because that is when most people quit.
 
-**For improving this analysis**
+If I wanted to take this analysis further, I would want data over time instead of a single snapshot, so I could see whether attrition goes down after changes are made. Exit interview data would also help, since it would show the actual reasons people give for leaving. Later on, a simple logistic regression model in Python could help spot employees who might leave before they actually resign.
 
-1. The data is a single snapshot, so I could not see how attrition changes over time. Monthly or yearly data would help track whether things get better after changes are made.
-2. Exit interview data would explain the actual reasons people give for leaving, which the numbers alone can't show.
-3. A simple predictive model, like logistic regression in Python, could help find employees who are at risk of leaving before they actually resign.
+## What I learned
+
+This project helped me get much more comfortable with GETPIVOTDATA and T.TEST, and with linking my answers to PivotTables so they update on their own. I expected job satisfaction to be one of the biggest reasons people leave, but the data showed it was almost the same for everyone, which surprised me. It taught me to check my assumptions against the data before writing conclusions.
+
+The trickiest part was deciding what to do with the 197 rows that didn't add up. In the end I decided to flag them instead of changing or deleting them, because removing data I wasn't sure about felt riskier than keeping it.
 
 ## Workbook guide
 
-1. **dashboard:** the one page summary shown above.
-2. **Clean:** cleaned data, helper columns and the data quality checks.
-3. **Summary Tables:** the PivotTables used in the answers.
-4. **Easy:** answers to the 10 basic questions.
-5. **Medium:** answers to the 10 medium questions.
-6. **Chart Data:** small tables that feed the dashboard charts.
-
-The raw data sheet is hidden but still inside the file.
+The file opens on the **dashboard** sheet. The Clean sheet has the cleaned data, helper columns and data quality checks, and Summary Tables has all the PivotTables used in the answers. The 20 questions are answered on the Easy and Medium sheets, and Chart Data holds the small tables that feed the dashboard charts. The raw data sheet is hidden but still inside the file.
 
 ## How to open
 
